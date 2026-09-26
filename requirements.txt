@@ -1,0 +1,21 @@
+# Core Dependencies
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-ollama>=0.2.0
+ollama>=0.4.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.0
+
+# Google Gmail API & OAuth
+google-api-python-client>=2.100.0
+google-auth>=2.20.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+
+# Web Dashboard
+streamlit>=1.35.0
+
+# Utilities
+beautifulsoup4>=4.12.0
+requests>=2.31.0

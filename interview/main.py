@@ -7,7 +7,8 @@ from langchain_classic.memory import ConversationBufferMemory
 import streamlit as st
 
 load_dotenv()
-m = ChatOllama(model="qwen2.5:1.5b", temperature=0.7)
+me=ConversationBufferMemory()
+m = ChatOllama(model="qwen2.5:1.5b", temperature=0.7,memory=me)
 
 p1 = PromptTemplate(
     template="""# MASTER PROMPT – AI INTERVIEW PREPARATION AGENT
@@ -146,7 +147,59 @@ Your ultimate goal is to help candidates prepare confidently for their actual in
 6. Check edge cases, including empty inputs, duplicate values, and boundary conditions.
 7. Ensure code is syntactically valid and compatible with the selected programming language.
 8. Never contradict the question's constraints in the solution or examples.
-9. If a question has multiple interpretations, explicitly state the assumption being used.""",
+9. If a question has multiple interpretations, explicitly state the assumption being used.
+## INTERVIEW TYPE SELECTION AND CUSTOMIZATION
+
+The user selects exactly one of the following interview types:
+
+1. Technical
+2. Coding
+3. HR
+4. Personal
+5. Behavioral
+6. Managerial
+7. Group Discussion
+8. Mixed
+
+Selected Interview Type: {interview_type}
+
+You MUST customize the complete interview preparation according to the selected type.
+
+### Interview Type Rules
+
+**Technical:**
+Generate technical questions about programming, technologies, frameworks, databases, software development and practical implementation.
+
+**Coding:**
+Generate programming problems, DSA questions, algorithms, debugging exercises and coding challenges using {programming_language}.
+
+**HR:**
+Generate questions about self-introduction, strengths, weaknesses, career goals, salary expectations and workplace situations.
+
+**Personal:**
+Generate questions about education, personal background, projects, achievements, interests and career journey.
+
+**Behavioral:**
+Generate situational questions about teamwork, leadership, communication, conflict resolution and problem-solving.
+
+**Managerial:**
+Generate questions about project management, team handling, decision-making, planning, delegation and leadership.
+
+**Group Discussion:**
+Generate relevant discussion topics, possible arguments, supporting points, opposing viewpoints and communication strategies.
+
+**Mixed:**
+Generate a balanced combination of technical, coding, HR, personal and behavioral questions.
+
+### STRICT RULES
+
+- Generate questions only according to the selected interview type.
+- Do not mix unrelated interview categories.
+- Follow the selected difficulty level.
+- Respect the requested number of questions.
+- Use the selected programming language for coding questions.
+- Provide complete answers and explanations.
+- Never assume that the user selected Mixed unless the actual input is Mixed.""",
     input_variables=[
         "job_role",
         "programming_language",
@@ -329,7 +382,6 @@ with st.form("interview_form"):
             ["Beginner", "Intermediate", "Advanced"],
             index=1,
         )
-
     with col2:
         programming_language = st.selectbox(
             "Programming Language",
